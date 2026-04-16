@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "method": "call",
+  "params": {
+    "model": "crm.lead",
+    "method": "create",
+    "args": [
+      {
+        "name": "{{steps.code.$return_value.odooLeadPayload.name}}",
+        "type": "{{steps.code.$return_value.odooLeadPayload.type}}",
+        "contact_name": "{{steps.code.$return_value.odooLeadPayload.contact_name}}",
+        "phone": "{{steps.code.$return_value.odooLeadPayload.phone}}",
+        "description": "{{steps.code.$return_value.odooLeadPayload.description}}"
+      }
+    ],
+    "kwargs": {}
+  },
+  "id": 1
+}
