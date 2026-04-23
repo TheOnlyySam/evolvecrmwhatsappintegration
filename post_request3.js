@@ -23,10 +23,12 @@ export default defineComponent({
 
     const uid = steps.post_request1?.$return_value?.result?.uid || null;
     const phone = String(leadPayload.phone || "").trim();
+    const targetStageId = 32;
 
     const createValues = {
       ...leadPayload,
       active: true,
+      stage_id: targetStageId,
     };
 
     // Assign to authenticated user to avoid "My Pipeline" filter hiding it.
@@ -73,7 +75,7 @@ export default defineComponent({
       params: {
         model: "crm.lead",
         method: "write",
-        args: [[createdLeadId], { type: "opportunity" }],
+        args: [[createdLeadId], { type: "opportunity", stage_id: targetStageId }],
         kwargs: {},
       },
       id: 3,
@@ -95,7 +97,7 @@ export default defineComponent({
       params: {
         model: "crm.lead",
         method: "read",
-        args: [[createdLeadId], ["id", "name", "type", "active", "user_id", "team_id", "create_date"]],
+        args: [[createdLeadId], ["id", "name", "type", "active", "user_id", "team_id", "stage_id", "create_date"]],
         kwargs: {},
       },
       id: 2,
